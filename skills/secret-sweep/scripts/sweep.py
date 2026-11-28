@@ -33,9 +33,16 @@ GENERIC = re.compile(
     """
 )
 
-PLACEHOLDER = re.compile(
-    r"(?i)^(\$\{|\$\(|\{\{|%|<|changeme|change_me|example|dummy|placeholder|your|xxx|\*\*\*|redacted|test|null|none|true|false)"
+# references to variables, templates, or obvious dummy words are not secrets
+PLACEHOLDER_PREFIX = re.compile(r"^(\$\{|\$\(|\$[A-Za-z_]|\{\{|%\(|<)")
+PLACEHOLDER_WORD = re.compile(
+    r"(?i)^(changeme|change_me|example|dummy|placeholder|xxx+|\*+|redacted|test|null|none|true|false|your[_-]?\w*)$"
 )
+
+
+def is_placeholder(value):
+    return bool(PLACEHOLDER_PREFIX.match(value) or PLACEHOLDER_WORD.match(value))
+
 
 SKIP_DIRS = {".git", "node_modules", "target", "build", "dist", ".venv", "venv", "__pycache__", ".idea"}
 SKIP_EXT = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".zip", ".jar", ".class", ".so", ".exe", ".ico", ".woff", ".woff2", ".lock"}
@@ -62,7 +69,7 @@ def scan_line(line):
         m = GENERIC.search(line)
         if m:
             value = m.group(4)
-            if not PLACEHOLDER.match(value) and entropy(value) >= 3.0:
+            if not is_placeholder(value) and entropy(value) >= 3.0:
                 hits.append((f"Generic secret ({m.group(1).lower()})", value))
     return hits
 

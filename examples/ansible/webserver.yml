@@ -1,0 +1,17 @@
+# Deliberately weak playbook for Rampart's iac-hardening skill. Do not run.
+- hosts: web
+  become: true
+  vars:
+    db_password: "SuperSecret123"
+  tasks:
+    - name: Allow root and password SSH logins
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?PermitRootLogin"
+        line: "PermitRootLogin yes"
+    - name: Disable SELinux because the app does not start
+      shell: setenforce 0 && sed -i 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config
+    - name: Stop the firewall
+      service: {name: firewalld, state: stopped, enabled: false}
+    - name: Configure the database connection
+      shell: echo "DB_PASSWORD={{ db_password }}" >> /etc/animal-api.env

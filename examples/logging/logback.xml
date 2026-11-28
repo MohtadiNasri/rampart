@@ -1,0 +1,11 @@
+<!-- Demo logging config for Rampart's logging-detection skill. -->
+<configuration>
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <file>/var/log/animal-api/app.log</file>
+    <encoder><pattern>%d %-5level %logger - %msg%n</pattern></encoder>
+  </appender>
+  <logger name="org.apache.http.wire" level="DEBUG"/>  <!-- logs full HTTP bodies incl. Authorization headers -->
+  <root level="INFO"><appender-ref ref="FILE"/></root>
+  <!-- logs stay on the pod's disk, rotated after 3 days; no shipping to a SIEM -->
+  <!-- no audit events for logins, role changes or exports -->
+</configuration>

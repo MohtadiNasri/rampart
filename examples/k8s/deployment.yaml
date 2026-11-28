@@ -1,0 +1,28 @@
+# Deliberately insecure workload for Rampart's container-k8s-hardening skill. Do not use.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: animal-api
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: animal-api}
+  template:
+    metadata:
+      labels: {app: animal-api}
+    spec:
+      hostNetwork: true
+      containers:
+        - name: api
+          image: registry.example.com/animal-api:latest
+          securityContext:
+            privileged: true
+          env:
+            - name: DB_PASSWORD
+              value: "SuperSecret123"
+          volumeMounts:
+            - {name: host, mountPath: /host}
+      volumes:
+        - name: host
+          hostPath: {path: /}

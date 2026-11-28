@@ -1,0 +1,16 @@
+{
+  "ArtifactName": "registry.example.com/animal-api:1.4.0",
+  "Results": [
+    {
+      "Target": "app/animal-api.jar",
+      "Type": "jar",
+      "Vulnerabilities": [
+        {"VulnerabilityID": "CVE-2021-44228", "PkgName": "org.apache.logging.log4j:log4j-core", "InstalledVersion": "2.14.1", "FixedVersion": "2.17.1", "Severity": "CRITICAL", "Title": "Log4Shell remote code execution"},
+        {"VulnerabilityID": "CVE-2021-45046", "PkgName": "org.apache.logging.log4j:log4j-core", "InstalledVersion": "2.14.1", "FixedVersion": "2.17.1", "Severity": "CRITICAL", "Title": "Log4j incomplete fix"},
+        {"VulnerabilityID": "CVE-2022-42003", "PkgName": "com.fasterxml.jackson.core:jackson-databind", "InstalledVersion": "2.13.3", "FixedVersion": "2.13.4.2", "Severity": "HIGH", "Title": "Deep wrapper array nesting DoS"},
+        {"VulnerabilityID": "CVE-2020-15250", "PkgName": "junit:junit", "InstalledVersion": "4.12", "FixedVersion": "4.13.1", "Severity": "MEDIUM", "Title": "TemporaryFolder information disclosure (test scope)"},
+        {"VulnerabilityID": "CVE-2023-34462", "PkgName": "io.netty:netty-handler", "InstalledVersion": "4.1.89.Final", "FixedVersion": "4.1.94.Final", "Severity": "MEDIUM", "Title": "SniHandler allocation DoS"}
+      ]
+    }
+  ]
+}

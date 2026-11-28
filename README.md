@@ -67,6 +67,22 @@ python3 skills/secret-sweep/scripts/sweep.py .   # exit 1 if secrets found (Wind
 
 Add `# rampart:ignore` to a line to silence a known false positive.
 
+## See it in action
+
+`ci-pipeline-audit` on the demo pipeline, in Claude Code:
+
+![ci-pipeline-audit result](docs/screenshots/ci-pipeline-audit.png)
+
+## Testing
+
+Every skill has a demo input in [`examples/`](examples/) and an automated test case in [`evals/`](evals/):
+
+```bash
+claude plugin eval . --runs 1 --ablation none
+```
+
+See [TESTING.md](TESTING.md) for the manual test prompts and how to add screenshots.
+
 ## Principles
 
 1. Evidence or it didn't happen: every finding cites a line or a log.

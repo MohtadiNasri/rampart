@@ -1,0 +1,7 @@
+[ALERT] 2026-11-28 06:12 UTC  GitHub secret scanning
+A GitLab personal access token (glpat-...q9Lk) belonging to user "deploy-bot" was found in a public
+GitHub gist created 2026-11-27 21:40 UTC. Token scopes: api, write_repository.
+
+[ALERT] 2026-11-28 06:31 UTC  GitLab audit log
+deploy-bot pushed to branch "main" of group/animal-api from IP 185.220.101.47 (not a company IP).
+Commit message: "update ci". Pipeline #4821 started and deployed to production at 06:34 UTC.

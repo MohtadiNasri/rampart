@@ -1,0 +1,14 @@
+{
+  "_note": "Fake IAM export for Rampart's cloud-iam-review skill. Dates relative to 2026-11-28.",
+  "account": "123456789012 (production)",
+  "root": {"mfa_enabled": false, "access_keys": 1},
+  "users": [
+    {"name": "alice.admin", "groups": ["Admins"], "mfa": true, "console": true, "last_login": "2026-11-27", "access_keys": []},
+    {"name": "bob.dev", "groups": ["Admins"], "mfa": false, "console": true, "last_login": "2026-11-20", "access_keys": [{"id": "AKIA...BOB1", "created": "2025-03-02", "last_used": "2026-11-19"}]},
+    {"name": "deploy-bot", "policies": ["AdministratorAccess"], "mfa": false, "console": false, "access_keys": [{"id": "AKIA...DPL1", "created": "2025-10-12", "last_used": "2026-11-28"}]},
+    {"name": "carol.contractor", "groups": ["Developers"], "mfa": false, "console": true, "last_login": "2026-05-14", "note": "contract ended 2026-06-30", "access_keys": []}
+  ],
+  "groups": {"Admins": ["AdministratorAccess"], "Developers": ["PowerUserAccess"]},
+  "roles": [{"name": "partner-audit", "trust": {"AWS": "arn:aws:iam::999999999999:root"}, "policies": ["ReadOnlyAccess"], "external_id": null}],
+  "cloudtrail": {"enabled": false}
+}

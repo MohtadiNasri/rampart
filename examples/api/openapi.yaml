@@ -1,0 +1,21 @@
+# Demo API for Rampart's dast-api-testing skill.
+openapi: 3.0.3
+info: {title: Animal API, version: 1.4.0}
+servers: [{url: https://staging.animal-api.example.com}]
+paths:
+  /login:
+    post: {summary: Login, responses: {"200": {description: token}}}
+  /animals/{id}:
+    get:
+      summary: Get an animal by id
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      responses: {"200": {description: ok}}
+  /users/{id}:
+    patch:
+      summary: Update own profile
+      requestBody: {content: {application/json: {schema: {type: object, properties: {email: {type: string}, displayName: {type: string}}}}}}
+      responses: {"200": {description: ok}}
+  /admin/users:
+    get: {summary: List all users (admin), responses: {"200": {description: ok}}}
+  /graphql:
+    post: {summary: GraphQL endpoint, responses: {"200": {description: ok}}}
