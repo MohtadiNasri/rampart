@@ -2,6 +2,7 @@
 max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill]
 runs: 1
+tags: [core]
 ---
 
 Is anything in this config file a leaked secret?

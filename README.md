@@ -52,20 +52,24 @@ Start a new Claude session to load it. `ci-pipeline-audit` uses the scanner from
 | Phase | Skill | You get |
 |---|---|---|
 | Plan | `threat-modeling` | Data-flow diagram, STRIDE table, design changes |
-| Code | `secure-code-review` | Source → sink findings (OWASP Top 10) with fixes |
+| Code | `secure-code-review` ⚠️ | Source → sink findings (OWASP Top 10) with fixes |
 | Code | `secret-sweep` | Masked leaked secrets + rotation steps (ships a scanner) |
 | Build | `dependency-triage` | CVEs → a short list of upgrades, ranked by real exposure |
 | Build | `supply-chain-security` | SBOM, signing, provenance, SLSA next step |
 | Release | `ci-pipeline-audit` | GitLab CI / GitHub Actions / Jenkins issues by line |
-| Test | `dast-api-testing` | ZAP plan, OWASP API Top 10 checks, CI wiring |
+| Test | `dast-api-testing` ⚠️ | ZAP plan, OWASP API Top 10 checks, CI wiring |
 | Deploy | `container-k8s-hardening` | Dockerfile & Kubernetes fixes, paste-ready |
 | Deploy | `iac-hardening` | Terraform, Ansible, Linux (CIS) findings |
 | Operate | `cloud-iam-review` | Least privilege for AWS, Azure, GCP, Keycloak, AD |
 | Monitor | `logging-detection` | Logging gaps + Sigma detection rules |
 | Respond | `incident-response` | 30-minute action plan + post-incident review |
 | Govern | `compliance-mapping` | ISO 27001 / NIS2 / GDPR gaps with evidence |
-| Govern | `pentest-report` | Client-ready report: CVSS, CWE, remediation plan |
+| Govern | `pentest-report` ⚠️ | Client-ready report: CVSS, CWE, remediation plan |
 | — | `using-rampart` | Lifecycle map; routes Claude to the right skill |
+
+⚠️ Offensive-security topics: some models' safeguards may block these. See [Troubleshooting](#troubleshooting).
+
+Every skill ends with **Next steps** and saves its report to `security-reports/<date>-<skill>.md`.
 
 ## See it in action
 
@@ -81,7 +85,7 @@ About **900 tokens** per session for the skill descriptions, plus **~500** when 
 python3 scripts/selfcheck.py     # free: structure, 15 skills, demo files, scanner (Windows: py)
 ```
 
-Then, in Claude: `Run the smoke test from TESTING.md` (3 skills, low cost). The full 15-skill run is expensive; read [TESTING.md](TESTING.md) first.
+Then, in Claude: `Run the smoke test from TESTING.md` (3 skills, low cost). Results are saved to `test-results/`. The bigger runs are expensive; read [TESTING.md](TESTING.md) first.
 
 ## Troubleshooting
 

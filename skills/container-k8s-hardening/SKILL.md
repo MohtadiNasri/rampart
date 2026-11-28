@@ -56,3 +56,10 @@ Hardening: deployment.yaml — 5 findings
 🟠 High — container can escalate privileges (line 22)
    → add under securityContext:  allowPrivilegeEscalation: false
 ```
+
+## Report
+
+- **Start with one summary line:** what was checked and how many findings per severity.
+- **Point every finding to its location:** `file:line`, resource name or endpoint.
+- **End with "Next steps":** the 3 actions to take first, in order, each with a rough effort (minutes, hours, days).
+- **Save the full report** to `security-reports/<YYYY-MM-DD>-<skill-name>.md` (create the folder) and tell the user the path. Reports can contain sensitive details: suggest adding `security-reports/` to `.gitignore`.

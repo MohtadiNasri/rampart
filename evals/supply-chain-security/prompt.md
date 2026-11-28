@@ -2,6 +2,7 @@
 max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill]
 runs: 1
+tags: [core]
 ---
 
 Assess the supply-chain security of this Maven build and tell me the next step:
