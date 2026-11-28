@@ -83,7 +83,7 @@ Start a new Claude session to load it. `ci-pipeline-audit` uses the scanner from
 
 ⚠️ Offensive-security topics: some models' safeguards may block these. See [Troubleshooting](#troubleshooting).
 
-Every skill ends with **Next steps** and saves its report to `security-reports/<date>-<skill>.md`.
+Every skill ends with **Next steps** and saves its report to `security-reports/<date>-<skill>.md`, adding that folder to `.gitignore` so reports are never committed.
 
 ## See it in action
 
