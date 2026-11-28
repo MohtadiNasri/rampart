@@ -30,6 +30,20 @@ Or call one directly: type `/rampart` and choose from the list.
 
 > **VS Code:** skills work in both the Claude panel and the terminal. Only the `/plugin` install commands need the terminal (setting **Claude Code: Use Terminal**).
 
+## Update
+
+In Claude Code (terminal mode), type `/plugin` → **Marketplaces** → `rampart-market`, then:
+
+- **Update marketplace** to get the latest version now, or
+- **Enable auto-update** to get new versions automatically.
+
+Restart Claude afterwards so it loads the new skills. From a normal terminal, the same thing is:
+
+```
+claude plugin marketplace update rampart-market
+claude plugin update rampart@rampart-market
+```
+
 ## Install just one skill
 
 Need only one? Copy its folder into your personal skills; no plugin needed.
