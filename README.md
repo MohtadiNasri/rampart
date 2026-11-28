@@ -101,7 +101,7 @@ Every skill ends with **Next steps** and saves its report to `security-reports/<
 
 ## Light on tokens
 
-About **900 tokens** per session for the skill descriptions, plus **~500** when a skill loads. A typical one-skill session costs about the same as asking Claude without Rampart.
+About **900–1,400 tokens** per session for the skill descriptions, plus **550–1,200** when a skill runs. The exact figure depends on the model; check yours with `claude plugin details rampart`. That's a small part of a typical session, most of which is Claude Code itself and the files it reads.
 
 ## Testing
 
