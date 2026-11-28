@@ -55,15 +55,25 @@ for s in skills:
     ok = bool(m) and m.group(1).strip() == s and 0 < len(m.group(2)) <= 1024
     check(f"skill {s}: frontmatter", ok, "", f"plugins/rampart/skills/{s}/SKILL.md must start with ---, name: {s}, description: ..., ---")
 
-# 3. Every example named in TESTING.md exists
+# 3. Shipped plugin holds only files the plugin directory accepts (no scripts)
+ALLOWED = {".md", ".json", ".png"}
+bad = []
+for dp, _, fns in os.walk(path(PLUGIN)):
+    for fn in fns:
+        if fn != "LICENSE" and os.path.splitext(fn)[1].lower() not in ALLOWED:
+            bad.append(os.path.relpath(os.path.join(dp, fn), ROOT))
+check("shipped plugin has no scripts or restricted files", not bad, ", ".join(bad) or "only .md/.json/.png + LICENSE",
+      "move these out of plugins/rampart/ (scripts go in tools/ or scripts/)")
+
+# 4. Every example named in TESTING.md exists
 testing = open(path("TESTING.md"), encoding="utf-8").read()
 named = sorted(set(re.findall(r"examples/[\w./-]+\.\w+", testing)))
 missing = [n for n in named if not os.path.exists(path(n))]
 check("examples referenced in TESTING.md exist", not missing, ", ".join(missing) or f"{len(named)} files",
       "restore the missing files in examples/ (git checkout -- examples/) or fix the path in TESTING.md")
 
-# 4. Secret scanner behaves
-sweep = path(PLUGIN, "skills", "secret-sweep", "scripts", "sweep.py")
+# 5. Secret scanner behaves
+sweep = path("tools", "sweep.py")
 
 
 def sweep_count(target):
@@ -73,10 +83,10 @@ def sweep_count(target):
 
 n = sweep_count(path("examples"))
 check("scanner finds planted secrets in examples/", n == EXPECTED_SECRETS_IN_EXAMPLES, f"found {n}, expected {EXPECTED_SECRETS_IN_EXAMPLES}",
-      "examples/ were edited (git checkout -- examples/) or the scanner rules in plugins/rampart/skills/secret-sweep/scripts/sweep.py changed")
+      "examples/ were edited (git checkout -- examples/) or the scanner rules in tools/sweep.py changed")
 n = sweep_count(path(PLUGIN))
 check("scanner reports no secrets in the shipped plugin", n == 0, f"found {n}",
-      f"run: python3 {os.path.relpath(sweep, ROOT)} skills  to see where")
+      f"run: python3 {os.path.relpath(sweep, ROOT)} plugins/rampart  to see where")
 
 print(f"\n{sum(results)}/{len(results)} checks passed")
 if failures:

@@ -13,10 +13,22 @@ A secret that reached git is a leaked secret, even if a later commit deleted it.
 
 ## Procedure
 
-1. **Scan the working tree:**
-   `python3 ${CLAUDE_PLUGIN_ROOT}/skills/secret-sweep/scripts/sweep.py <path>`
-   (on Windows, use `python` or `py` instead of `python3`; Python 3.8+, no dependencies)
-   (add `--json` for machine output). Exit code 1 means findings.
+1. **Scan the working tree.** If a secret scanner is installed, run it with redaction, e.g. `gitleaks dir <path> --redact` (older gitleaks: `gitleaks detect --no-git --source <path> --redact`). Otherwise, search the files yourself with the patterns below.
+
+   | Secret | Pattern |
+   |---|---|
+   | AWS access key | `AKIA` or `ASIA` + 16 uppercase letters/digits |
+   | GitHub token | `ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_` + 36+ characters |
+   | GitLab token | `glpat-` + 20+ characters |
+   | Slack token | `xoxa-`, `xoxb-`, `xoxp-`, `xoxr-`, `xoxs-` |
+   | Google API key | `AIza` + 35 characters |
+   | Stripe live key | `sk_live_` or `rk_live_` |
+   | Private key | `-----BEGIN ... PRIVATE KEY` |
+   | JWT | three base64url parts starting `eyJ...eyJ...` |
+   | URL with password | a URL with `user:` and a password before the `@` host |
+   | Generic | a key named like `password`, `secret`, `token`, `api_key`, `access_key` with a long, random-looking value |
+
+   Not secrets: variable references (`${VAR}`, `$VAR`, `{{ var }}`) and dummy words (`changeme`, `example`, `xxx`, `redacted`).
 2. **Check history** when it's a git repo:
    `git log -p --all -S '<first chars of a finding>'` to see when it was introduced and whether it was pushed.
 3. **Review each hit by hand.** Drop obvious placeholders (`changeme`, `xxx`, `${VAR}`, test fixtures). Keep anything that looks real.
@@ -24,7 +36,7 @@ A secret that reached git is a leaked secret, even if a later commit deleted it.
    1. **Rotate** the secret at its provider. This is the only real fix.
    2. Move it to a secret store or masked CI variable.
    3. Remove it from the code; purge history (`git filter-repo`) only if the repo is not public yet. Once public, assume it's compromised.
-   4. Add a pre-commit guard (gitleaks or this script) so it doesn't come back.
+   4. Add a pre-commit guard (for example gitleaks) so it doesn't come back.
 
 ## Output format
 
@@ -35,7 +47,7 @@ Secret sweep: <N> likely secrets in <F> files
    → Rotate in IAM, move to CI variable AWS_ACCESS_KEY_ID
 ```
 
-If nothing is found, say what was scanned and that the script is pattern-based, so a clean result is not a guarantee.
+If nothing is found, say what was scanned and that the check is pattern-based, so a clean result is not a guarantee.
 
 ## Report
 

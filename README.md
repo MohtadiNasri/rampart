@@ -67,7 +67,7 @@ Start a new Claude session to load it. `ci-pipeline-audit` uses the scanner from
 |---|---|---|
 | Plan | `threat-modeling` | Data-flow diagram, STRIDE table, design changes |
 | Code | `secure-code-review` ⚠️ | Source → sink findings (OWASP Top 10) with fixes |
-| Code | `secret-sweep` | Masked leaked secrets + rotation steps (ships a scanner) |
+| Code | `secret-sweep` | Masked leaked secrets + rotation steps |
 | Build | `dependency-triage` | CVEs → a short list of upgrades, ranked by real exposure |
 | Build | `supply-chain-security` | SBOM, signing, provenance, SLSA next step |
 | Release | `ci-pipeline-audit` | GitLab CI / GitHub Actions / Jenkins issues by line |
@@ -116,7 +116,7 @@ Then, in Claude: `Run the smoke test from TESTING.md` (3 skills, low cost). Resu
 - **`python3` not found (Windows):** use `py` or `python`.
 - **`/plugin` isn't available:** you're in the VS Code panel; switch to terminal mode for install commands.
 - **"Safeguards flagged this message for a cybersecurity topic":** some models restrict certain security requests. Security professionals can request access through Anthropic's [cyber use-case form](https://claude.com/form/cyber-use-case).
-- **Secret scanner false positive:** add `# rampart:ignore` to that line.
+- **Standalone secret scanner:** clone the repo and run `python3 tools/sweep.py <path>` (no dependencies). Add `# rampart:ignore` to a line to silence a false positive.
 
 ## Principles
 
