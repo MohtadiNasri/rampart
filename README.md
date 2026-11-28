@@ -50,13 +50,13 @@ Need only one? Copy its folder into your personal skills; no plugin needed.
 
 ```bash
 git clone --depth 1 https://github.com/MohtadiNasri/rampart
-cp -r rampart/skills/dependency-triage ~/.claude/skills/
+cp -r rampart/plugins/rampart/skills/dependency-triage ~/.claude/skills/
 ```
 
 ```powershell
 # Windows (PowerShell)
 git clone --depth 1 https://github.com/MohtadiNasri/rampart
-Copy-Item -Recurse rampart\skills\dependency-triage "$env:USERPROFILE\.claude\skills\"
+Copy-Item -Recurse rampart\plugins\rampart\skills\dependency-triage "$env:USERPROFILE\.claude\skills\"
 ```
 
 Start a new Claude session to load it. `ci-pipeline-audit` uses the scanner from `secret-sweep`, so copy both.

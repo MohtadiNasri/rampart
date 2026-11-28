@@ -25,32 +25,35 @@ def check(name, ok, detail="", fix=""):
         failures.append((name, fix))
 
 
+PLUGIN = os.path.join("plugins", "rampart")
+
+
 def path(*p):
     return os.path.join(ROOT, *p)
 
 
 # 1. Manifests
 try:
-    plugin = json.load(open(path(".claude-plugin", "plugin.json"), encoding="utf-8"))
+    plugin = json.load(open(path(PLUGIN, ".claude-plugin", "plugin.json"), encoding="utf-8"))
     market = json.load(open(path(".claude-plugin", "marketplace.json"), encoding="utf-8"))
     entry = next(p for p in market["plugins"] if p["name"] == plugin["name"])
     check("manifests parse", True)
     check("versions match", plugin["version"] == entry["version"], f'{plugin["version"]} / {entry["version"]}',
-          "set the same \"version\" in .claude-plugin/plugin.json and .claude-plugin/marketplace.json")
+          "set the same \"version\" in plugins/rampart/.claude-plugin/plugin.json and .claude-plugin/marketplace.json")
 except Exception as e:  # noqa: BLE001
     check("manifests parse", False, str(e), "fix the JSON syntax in .claude-plugin/*.json")
 
 # 2. Skills
-skills_dir = path("skills")
+skills_dir = path(PLUGIN, "skills")
 skills = sorted(d for d in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, d)))
 check(f"{EXPECTED_SKILLS} skills present", len(skills) == EXPECTED_SKILLS, f"found {len(skills)}",
-      "a skill folder is missing or extra in skills/; update EXPECTED_SKILLS if intended")
+      "a skill folder is missing or extra in plugins/rampart/skills/; update EXPECTED_SKILLS if intended")
 fm = re.compile(r"^---\nname: (.+)\ndescription: (.+)\n---\n")
 for s in skills:
     text = open(os.path.join(skills_dir, s, "SKILL.md"), encoding="utf-8").read()
     m = fm.match(text)
     ok = bool(m) and m.group(1).strip() == s and 0 < len(m.group(2)) <= 1024
-    check(f"skill {s}: frontmatter", ok, "", f"skills/{s}/SKILL.md must start with ---, name: {s}, description: ..., ---")
+    check(f"skill {s}: frontmatter", ok, "", f"plugins/rampart/skills/{s}/SKILL.md must start with ---, name: {s}, description: ..., ---")
 
 # 3. Every example named in TESTING.md exists
 testing = open(path("TESTING.md"), encoding="utf-8").read()
@@ -60,7 +63,7 @@ check("examples referenced in TESTING.md exist", not missing, ", ".join(missing)
       "restore the missing files in examples/ (git checkout -- examples/) or fix the path in TESTING.md")
 
 # 4. Secret scanner behaves
-sweep = path("skills", "secret-sweep", "scripts", "sweep.py")
+sweep = path(PLUGIN, "skills", "secret-sweep", "scripts", "sweep.py")
 
 
 def sweep_count(target):
@@ -70,9 +73,9 @@ def sweep_count(target):
 
 n = sweep_count(path("examples"))
 check("scanner finds planted secrets in examples/", n == EXPECTED_SECRETS_IN_EXAMPLES, f"found {n}, expected {EXPECTED_SECRETS_IN_EXAMPLES}",
-      "examples/ were edited (git checkout -- examples/) or the scanner rules in skills/secret-sweep/scripts/sweep.py changed")
-n = sweep_count(path("skills"))
-check("scanner reports no secrets in skills/", n == 0, f"found {n}",
+      "examples/ were edited (git checkout -- examples/) or the scanner rules in plugins/rampart/skills/secret-sweep/scripts/sweep.py changed")
+n = sweep_count(path(PLUGIN))
+check("scanner reports no secrets in the shipped plugin", n == 0, f"found {n}",
       f"run: python3 {os.path.relpath(sweep, ROOT)} skills  to see where")
 
 print(f"\n{sum(results)}/{len(results)} checks passed")
