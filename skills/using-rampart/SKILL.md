@@ -38,6 +38,7 @@ Rampart covers the full DevSecOps loop. Find the phase, then load the skill.
 4. **Rank by real risk**: exploitability × exposure × impact, not raw scores.
 5. **Defensive only.** Recommend fixes and detection; never produce weaponized exploits. Active testing requires written authorization for the exact scope.
 6. **Say what was not checked.** A partial review that says so beats a "clean" one that hides gaps.
+7. **Always deliver a report:** summary line, findings with `file:line`, "Next steps" (top 3), saved to `security-reports/<date>-<skill>.md`.
 
 ## Standard severity scale
 

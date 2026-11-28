@@ -42,3 +42,10 @@ If it isn't logged, it didn't happen. If nobody is alerted, it doesn't matter th
 2. Write rules in **Sigma** (portable) plus the target SIEM syntax when known.
 3. For each rule give: what it detects, false-positive sources, severity, and the **first response step** (link to `incident-response`).
 4. Check retention (≥ 1 year searchable for security logs is common; follow local law, e.g. NIS2/sector rules) and that logs are tamper-protected.
+
+## Report
+
+- **Start with one summary line:** what was checked and how many findings per severity.
+- **Point every finding to its location:** `file:line`, resource name or endpoint.
+- **End with "Next steps":** the 3 actions to take first, in order, each with a rough effort (minutes, hours, days).
+- **Save the full report** to `security-reports/<YYYY-MM-DD>-<skill-name>.md` (create the folder) and tell the user the path. Reports can contain sensitive details: suggest adding `security-reports/` to `.gitignore`.
