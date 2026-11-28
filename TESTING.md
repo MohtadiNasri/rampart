@@ -15,10 +15,10 @@ Claude is told (in `CLAUDE.md`) to warn you before a full run and never to use s
 
 ## 1. Automated evals (optional, advanced)
 
-Needs a recent Claude Code CLI (run `claude update` first; if `claude plugin eval` says "unknown command", your CLI is too old). Run it in a normal terminal, **not inside a Claude session**. Each test is a real Claude session on your account.
+The test cases live in `evals/`, outside the plugin, so they are never shipped. `scripts/run_evals.py` copies the plugin and the cases into a temporary folder and runs `claude plugin eval` there. Needs a recent Claude Code CLI (run `claude update` first; if `claude plugin eval` says "unknown command", your CLI is too old). Run it in a normal terminal, **not inside a Claude session**. Each test is a real Claude session on your account.
 
 ```bash
-claude plugin eval . --runs 1 --ablation none --tag core
+python3 scripts/run_evals.py --runs 1 --ablation none --tag core
 ```
 
 Add `--tag restricted` for the 3 restricted-topic cases.

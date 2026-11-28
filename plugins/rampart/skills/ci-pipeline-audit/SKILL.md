@@ -33,7 +33,7 @@ A pipeline holds the keys to production. Treat it as the most privileged code in
 | Scan honesty | `allow_failure: true` on security jobs | Fail the pipeline, or document an accepted-risk exception |
 | Injection | Untrusted input (branch names, MR titles) pasted into shell | Quote variables, never `eval` them |
 | Artifacts | Long `expire_in`, artifacts containing `.env` or credentials | Short expiry, exclude secret files |
-| Logs | `set -x`, `echo $TOKEN`, verbose curl with auth headers | Remove, rely on masking |
+| Logs | `set -x`, printing secret variables, verbose HTTP logging with auth headers | Remove, rely on masking |
 
 ## Output format
 
