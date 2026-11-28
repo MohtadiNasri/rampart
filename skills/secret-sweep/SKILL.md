@@ -15,6 +15,7 @@ A secret that reached git is a leaked secret, even if a later commit deleted it.
 
 1. **Scan the working tree:**
    `python3 ${CLAUDE_PLUGIN_ROOT}/skills/secret-sweep/scripts/sweep.py <path>`
+   (on Windows, use `python` or `py` instead of `python3`; Python 3.8+, no dependencies)
    (add `--json` for machine output). Exit code 1 means findings.
 2. **Check history** when it's a git repo:
    `git log -p --all -S '<first chars of a finding>'` to see when it was introduced and whether it was pushed.
