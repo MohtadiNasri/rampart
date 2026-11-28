@@ -78,7 +78,7 @@ Add `# rampart:ignore` to a line to silence a known false positive.
 Every skill has a demo input in [`examples/`](examples/). To test them all, ask Claude in this repo:
 
 ```
-Run the 15 manual tests in TESTING.md one by one and give me a pass/fail table.
+In this session, without subagents, run the 15 tests in TESTING.md one after another. For each, use the skill, then give one line: pass or fail and why. End with a pass/fail table.
 ```
 
 Details, automated evals and screenshot tips: [TESTING.md](TESTING.md).

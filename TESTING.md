@@ -5,10 +5,12 @@
 Open this repo in VS Code, start Claude Code, and send:
 
 ```
-Run the 15 manual tests in TESTING.md one by one and give me a pass/fail table.
+In this session, without subagents, run the 15 tests in TESTING.md one after another. For each, use the skill, then give one line: pass or fail and why. End with a pass/fail table.
 ```
 
-That's it. Claude runs each skill on its demo file and checks the result against the table below. The files in `examples/` are write-protected for Claude in this repo, so they stay intact.
+Asking for one session without subagents keeps it cheap: separate agents each reload the whole context (~60k tokens each). To test just a few skills: `Run tests 2, 5 and 9 from TESTING.md`.
+
+Claude runs each skill on its demo file and checks the result against the table below. The files in `examples/` are write-protected for Claude in this repo, so they stay intact.
 
 ## 1. Automated evals (optional, advanced)
 
