@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(examples/**)",
+      "Edit(./examples/**)",
+      "Write(examples/**)",
+      "Write(./examples/**)"
+    ]
+  }
+}
