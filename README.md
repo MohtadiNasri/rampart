@@ -62,7 +62,7 @@ First fix: rotate the two leaked keys.
 The secret scanner also runs on its own (Python 3, no dependencies):
 
 ```
-python3 skills/secret-sweep/scripts/sweep.py .   # exit 1 if secrets found
+python3 skills/secret-sweep/scripts/sweep.py .   # exit 1 if secrets found (Windows: py or python)
 ```
 
 Add `# rampart:ignore` to a line to silence a known false positive.

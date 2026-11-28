@@ -49,7 +49,7 @@ def entropy(s):
 
 
 def mask(value):
-    return value[:4] + "…"
+    return value[:4] + "..."
 
 
 def scan_line(line):

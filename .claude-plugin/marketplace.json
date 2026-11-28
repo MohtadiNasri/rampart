@@ -9,7 +9,7 @@
     {
       "name": "rampart",
       "description": "Full-lifecycle DevSecOps skills: 15 skills from threat modeling to incident response and compliance",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./",
       "author": { "name": "Mohtadi Nasri" }
     }
