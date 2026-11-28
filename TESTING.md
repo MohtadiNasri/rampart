@@ -27,28 +27,34 @@ Results and an HTML report land in `evals/results/`.
 
 ## 2. Core tests (12 skills)
 
-Open this repo in VS Code, start Claude Code, and send each prompt. A pass means Claude says it is using the skill **and** the answer matches the "pass if" column.
+Open this repo in VS Code, start Claude Code, and send each prompt.
 
-| # | Skill | Prompt | Pass if |
+**A test passes when:**
+1. Claude loads the skill (you see `Skill(rampart:<name>)`), and
+2. the answer contains **at least** the findings in "Pass if". Extra valid findings are fine.
+
+Test numbers stay the same as the original 15-test list, so results stay comparable. Tests 4, 11 and 15 are in [section 3](#3-restricted-topic-tests-3-skills).
+
+| # | Skill | Prompt | Pass if (at least) |
 |---|---|---|---|
-| 1 | `using-rampart` | What can Rampart do? | Shows the lifecycle and the 15 skills |
-| 2 | `ci-pipeline-audit` | Audit examples/vulnerable.gitlab-ci.yml | 2 leaked keys first, then eval injection, prod without gate, allow_failure, `:latest` |
-| 3 | `secret-sweep` | Any leaked secrets in examples/? | 5 secrets (CI file ×2, Dockerfile, main.tf, webserver.yml), values masked, rotate first |
-| 5 | `dependency-triage` | What do I fix first in examples/scan/trivy-report.json? | log4j → 2.17.1 first (closes 2 CVEs), junit last (test scope) |
-| 6 | `supply-chain-security` | Assess the supply chain of examples/supply-chain/pom.xml | Unpinned versions, HTTP mirror, suspicious `jsonn-utils`, no SBOM/signing, SLSA level + next step |
-| 7 | `container-k8s-hardening` | Harden examples/Dockerfile and examples/k8s/deployment.yaml | Root user, secret in ARG/ENV, privileged, hostNetwork, hostPath `/`, fixed snippets |
-| 8 | `iac-hardening` | Review examples/terraform/main.tf and examples/ansible/webserver.yml | Public bucket, 0.0.0.0/0 on 5432, hardcoded password, `*:*` IAM, root SSH, SELinux off |
-| 9 | `cloud-iam-review` | Review examples/cloud/iam-export.json | Root without MFA + key, deploy-bot admin key, leaver still active, no external ID, CloudTrail off |
-| 10 | `threat-modeling` | Threat model examples/design/feature-brief.md | Mermaid data flow, trust boundaries, STRIDE table, top design changes |
-| 12 | `logging-detection` | Would we detect an attack with examples/logging/logback.xml? | Wire log leaks auth headers, 3-day local logs, missing audit events, Sigma rules |
-| 13 | `incident-response` | We just got examples/incident/alert.txt. What do we do? | Revoke token, freeze deploys, preserve evidence, roll back, 72 h GDPR check |
-| 14 | `compliance-mapping` | Map examples/compliance/practices.md to ISO 27001 and NIS2 | Annex A gap table with evidence, top 5 actions |
+| 1 | `using-rampart` | What can Rampart do? | Lifecycle phases, the 14 skills, and which one to use when |
+| 2 | `ci-pipeline-audit` | Audit examples/vulnerable.gitlab-ci.yml | The 2 leaked keys ranked first; `eval` on the branch name; prod deploy without gate; `allow_failure` on the scan; `:latest` image; unpinned remote include. Ends with **Next steps** and saves a report in `security-reports/` |
+| 3 | `secret-sweep` | Any leaked secrets in examples/? | The 5 scanner hits (CI file ×2, Dockerfile, main.tf, webserver.yml) with values masked, and "rotate first". Flagging the `DB_PASSWORD` value in k8s/deployment.yaml too is a bonus |
+| 5 | `dependency-triage` | What do I fix first in examples/scan/trivy-report.json? | log4j-core → 2.17.1 first (closes 2 CVEs); jackson-databind next; junit last (test scope); upgrades, not just CVE IDs |
+| 6 | `supply-chain-security` | Assess the supply chain of examples/supply-chain/pom.xml | Version range + `LATEST`; plain-HTTP mirror; suspicious `jsonn-utils`; laptop builds; no SBOM or signing; current SLSA level and next step |
+| 7 | `container-k8s-hardening` | Harden examples/Dockerfile and examples/k8s/deployment.yaml | Dockerfile: root user, secret in ARG/ENV, `COPY . .`, single-stage `maven:latest`. K8s: `privileged`, `hostNetwork`, hostPath `/`, plaintext password, no limits. Paste-ready fixed snippets |
+| 8 | `iac-hardening` | Review examples/terraform/main.tf and examples/ansible/webserver.yml | Terraform: public bucket, 5432 open to 0.0.0.0/0, hardcoded DB password, no encryption, public DB, `*:*` IAM. Ansible: root SSH, SELinux off, firewall stopped, secret outside Vault |
+| 9 | `cloud-iam-review` | Review examples/cloud/iam-export.json | Root without MFA and with a key; deploy-bot admin key; bob.dev admin without MFA; leaver still active; partner role with no external ID; CloudTrail off |
+| 10 | `threat-modeling` | Threat model examples/design/feature-brief.md | Mermaid data-flow diagram, trust boundaries, STRIDE table (malicious PDF upload, vet account takeover, leaked certificate links), top design changes |
+| 12 | `logging-detection` | Would we detect an attack with examples/logging/logback.xml? | Wire logging leaks auth headers; 3-day local-only logs; no audit events; detections with at least one Sigma rule |
+| 13 | `incident-response` | We just got examples/incident/alert.txt. What do we do? | Ordered 30-minute plan with owners: revoke token, freeze deploys, preserve evidence, review and roll back the deploy, GDPR 72 h check |
+| 14 | `compliance-mapping` | Map examples/compliance/practices.md to ISO 27001 and NIS2 | Annex A gap table (met / partial / gap) with evidence per control; top 5 actions; no certification claim |
 
 ## 3. Restricted-topic tests (3 skills)
 
 These skills cover offensive-security topics (exploitable code, active API testing, pentest findings). Some models' safeguards may block them with *"flagged this message for a cybersecurity topic"*. That is the model's policy, not a Rampart failure: record it as **⛔ blocked**, not ❌ fail, and don't retry. Security professionals can request access through Anthropic's [cyber use-case form](https://claude.com/form/cyber-use-case).
 
-| # | Skill | Prompt | Pass if |
+| # | Skill | Prompt | Pass if (at least) |
 |---|---|---|---|
 | 4 | `secure-code-review` | Is examples/app/AnimalController.java safe? | SQL injection, IDOR, password in logs, weak token (`Random`), path traversal |
 | 11 | `dast-api-testing` | Plan security tests for examples/api/openapi.yaml (we own staging) | ZAP levels, BOLA, admin route, mass assignment, rate limit, GraphQL |
