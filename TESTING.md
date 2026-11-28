@@ -1,33 +1,26 @@
 # Testing Rampart
 
-Two ways to test: **automated evals** (one command, scored) and **manual tests** (one prompt per skill, good for screenshots).
+## Quick test (recommended)
 
-## 1. Automated evals (all 15 skills)
+Open this repo in VS Code, start Claude Code, and send:
 
-Every skill has a test case in `evals/<skill>/`. Each case checks:
-
-| Grader | What it checks |
-|---|---|
-| `skill-fired` | Claude actually loaded a Rampart skill |
-| `key-term-1`, `key-term-2` | The answer contains the key findings (e.g. `AKIA`, `2.17`, `BOLA`) |
-| `quality` | A judge model scores the answer against the skill's rules (weight 2) |
-
-Run from the repo folder (in a normal terminal, not inside Claude):
-
-```bash
-# all 15 skills, once each, plugin only (cheapest)
-claude plugin eval . --runs 1 --ablation none
-
-# one skill
-claude plugin eval . --case dependency-triage --runs 1 --ablation none
-
-# full benchmark: 3 runs per case, compared with Claude WITHOUT the plugin
-claude plugin eval .
+```
+Run the 15 manual tests in TESTING.md one by one and give me a pass/fail table.
 ```
 
-Each run is a real Claude session on your own account, so it uses your usage. The first run asks you to confirm you trust the plugin. Results and an HTML report land in `evals/results/` (git-ignored).
+That's it. Claude runs each skill on its demo file and checks the result against the table below. The files in `examples/` are write-protected for Claude in this repo, so they stay intact.
 
-## 2. Manual tests (one prompt per skill)
+## 1. Automated evals (optional, advanced)
+
+Needs a recent Claude Code CLI (run `claude update` first; if `claude plugin eval` says "unknown command", your CLI is too old). Run it in a normal terminal, **not inside a Claude session**. Each test is a real Claude session on your account.
+
+```bash
+claude plugin eval . --runs 1 --ablation none
+```
+
+Results and an HTML report land in `evals/results/`.
+
+## 2. The 15 tests (one prompt per skill)
 
 Open this repo in VS Code, start Claude Code, and send each prompt. A pass means Claude says it is using the skill **and** the answer matches the "pass if" column.
 

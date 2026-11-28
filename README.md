@@ -75,13 +75,13 @@ Add `# rampart:ignore` to a line to silence a known false positive.
 
 ## Testing
 
-Every skill has a demo input in [`examples/`](examples/) and an automated test case in [`evals/`](evals/):
+Every skill has a demo input in [`examples/`](examples/). To test them all, ask Claude in this repo:
 
-```bash
-claude plugin eval . --runs 1 --ablation none
+```
+Run the 15 manual tests in TESTING.md one by one and give me a pass/fail table.
 ```
 
-See [TESTING.md](TESTING.md) for the manual test prompts and how to add screenshots.
+Details, automated evals and screenshot tips: [TESTING.md](TESTING.md).
 
 ## Principles
 
