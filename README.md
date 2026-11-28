@@ -73,7 +73,17 @@ Every skill ends with **Next steps** and saves its report to `security-reports/<
 
 ## See it in action
 
+**Audit with ranked findings**, each with a line number and a fix:
+
 ![ci-pipeline-audit result](docs/screenshots/ci-pipeline-audit.png)
+
+**Every review ends with Next steps** and saves a full report ([read a sample report](docs/sample-report.md)):
+
+![Next steps and saved report](docs/screenshots/next-steps.png)
+
+**Tested:** free self-check plus a 3-skill smoke test, with results written to `test-results/`:
+
+![Smoke test 3/3 passed](docs/screenshots/smoke-test.png)
 
 ## Light on tokens
 
