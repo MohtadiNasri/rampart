@@ -1,97 +1,99 @@
 <p align="center"><img src="assets/banner.svg" alt="rampart: DevSecOps skills for Claude"></p>
 
-# Rampart: DevSecOps skills for Claude
+<p align="center">
+  <b>15 DevSecOps skills for Claude Code</b>, from threat modeling to incident response.<br>
+  Every finding comes with a line number, a severity and a fix.
+</p>
 
-General coding skill packs teach Claude how to *build*. Rampart teaches it how to **ship safely**, across the whole DevSecOps lifecycle.
+---
 
-```
- PLAN → CODE → BUILD → TEST → RELEASE → DEPLOY → OPERATE → MONITOR → RESPOND
-   ↑                                                                    │
-   └──────────────────────── GOVERN (all phases) ───────────────────────┘
-```
+## Quick start
 
-## Skills
-
-| Phase | Skill | What you get |
-|---|---|---|
-| — | `using-rampart` | Lifecycle map + shared rules; routes Claude to the right skill |
-| Plan | `threat-modeling` | Data-flow diagram, STRIDE threat table, top design changes |
-| Code | `secure-code-review` | Source→sink findings (OWASP Top 10) with fixes |
-| Code | `secret-sweep` | Masked leaked-secret findings + rotation steps (ships a scanner) |
-| Build | `dependency-triage` | CVEs turned into a short list of upgrades ranked by real exposure |
-| Build | `supply-chain-security` | SBOM, signing, provenance, SLSA level and next step |
-| Release | `ci-pipeline-audit` | GitLab CI / GitHub Actions / Jenkins issues with line numbers |
-| Test | `dast-api-testing` | ZAP levels, OWASP API Top 10 checks, CI wiring |
-| Deploy | `container-k8s-hardening` | Dockerfile & K8s findings with paste-ready fixes |
-| Deploy | `iac-hardening` | Terraform, Ansible and Linux (CIS) findings |
-| Operate | `cloud-iam-review` | Least-privilege review for AWS, Azure, GCP, Keycloak, AD |
-| Monitor | `logging-detection` | Logging gaps + detection rules (Sigma) |
-| Respond | `incident-response` | 30-minute action plan + post-incident review template |
-| Govern | `compliance-mapping` | ISO 27001 / NIS2 / GDPR gap table with evidence |
-| Govern | `pentest-report` | Client-ready report: CVSS, OWASP/CWE, remediation plan |
-
-## Install (Claude Code)
+**1. Install** (in Claude Code, terminal mode):
 
 ```
 /plugin marketplace add MohtadiNasri/rampart
 /plugin install rampart@rampart-market
 ```
 
-Or copy any folder from `skills/` into `~/.claude/skills/`.
-
-## Try it in 30 seconds
+**2. Use it.** Ask normally, and Claude picks the right skill:
 
 ```
-> Audit examples/vulnerable.gitlab-ci.yml
+Audit .gitlab-ci.yml
+What do I fix first in this Trivy report?
+Threat model this feature before we build it
 ```
 
-Expected (shortened):
+Or call one directly: type `/rampart` and choose from the list.
 
-```
-CI audit: vulnerable.gitlab-ci.yml — 7 issues (2 critical, 3 high, 2 medium)
+**3. Try the demo** (from a clone of this repo): `Audit examples/vulnerable.gitlab-ci.yml`
 
-🔴 Critical — AWS key in plain text (line 6)   AKIA…
-   → Masked CI variable, rotate the key in IAM
-🔴 Critical — eval on branch name (line 33)
-   → Quote the variable, drop eval
-🟠 High — deploy_prod has no manual gate (line 30)
-...
-First fix: rotate the two leaked keys.
-```
+> **VS Code:** skills work in both the Claude panel and the terminal. Only the `/plugin` install commands need the terminal (setting **Claude Code: Use Terminal**).
 
-The secret scanner also runs on its own (Python 3, no dependencies):
+## Install just one skill
 
-```
-python3 skills/secret-sweep/scripts/sweep.py .   # exit 1 if secrets found (Windows: py or python)
+Need only one? Copy its folder into your personal skills; no plugin needed.
+
+```bash
+git clone --depth 1 https://github.com/MohtadiNasri/rampart
+cp -r rampart/skills/dependency-triage ~/.claude/skills/
 ```
 
-Add `# rampart:ignore` to a line to silence a known false positive.
+```powershell
+# Windows (PowerShell)
+git clone --depth 1 https://github.com/MohtadiNasri/rampart
+Copy-Item -Recurse rampart\skills\dependency-triage "$env:USERPROFILE\.claude\skills\"
+```
+
+Start a new Claude session to load it. `ci-pipeline-audit` uses the scanner from `secret-sweep`, so copy both.
+
+## Skills
+
+| Phase | Skill | You get |
+|---|---|---|
+| Plan | `threat-modeling` | Data-flow diagram, STRIDE table, design changes |
+| Code | `secure-code-review` | Source → sink findings (OWASP Top 10) with fixes |
+| Code | `secret-sweep` | Masked leaked secrets + rotation steps (ships a scanner) |
+| Build | `dependency-triage` | CVEs → a short list of upgrades, ranked by real exposure |
+| Build | `supply-chain-security` | SBOM, signing, provenance, SLSA next step |
+| Release | `ci-pipeline-audit` | GitLab CI / GitHub Actions / Jenkins issues by line |
+| Test | `dast-api-testing` | ZAP plan, OWASP API Top 10 checks, CI wiring |
+| Deploy | `container-k8s-hardening` | Dockerfile & Kubernetes fixes, paste-ready |
+| Deploy | `iac-hardening` | Terraform, Ansible, Linux (CIS) findings |
+| Operate | `cloud-iam-review` | Least privilege for AWS, Azure, GCP, Keycloak, AD |
+| Monitor | `logging-detection` | Logging gaps + Sigma detection rules |
+| Respond | `incident-response` | 30-minute action plan + post-incident review |
+| Govern | `compliance-mapping` | ISO 27001 / NIS2 / GDPR gaps with evidence |
+| Govern | `pentest-report` | Client-ready report: CVSS, CWE, remediation plan |
+| — | `using-rampart` | Lifecycle map; routes Claude to the right skill |
 
 ## See it in action
 
-`ci-pipeline-audit` on the demo pipeline, in Claude Code:
-
 ![ci-pipeline-audit result](docs/screenshots/ci-pipeline-audit.png)
+
+## Light on tokens
+
+About **900 tokens** per session for the skill descriptions, plus **~500** when a skill loads. A typical one-skill session costs about the same as asking Claude without Rampart.
 
 ## Testing
 
-Start free, then go up only if needed:
-
 ```bash
-python3 scripts/selfcheck.py          # 0 tokens: structure, 15 skills, demo files, scanner
+python3 scripts/selfcheck.py     # free: structure, 15 skills, demo files, scanner (Windows: py)
 ```
 
-Then ask Claude in this repo: `Run the smoke test from TESTING.md` (3 skills, low cost).
-The full 15-skill run uses a lot of tokens; see [TESTING.md](TESTING.md) before running it.
+Then, in Claude: `Run the smoke test from TESTING.md` (3 skills, low cost). The full 15-skill run is expensive; read [TESTING.md](TESTING.md) first.
+
+## Troubleshooting
+
+- **`python3` not found (Windows):** use `py` or `python`.
+- **`/plugin` isn't available:** you're in the VS Code panel; switch to terminal mode for install commands.
+- **"Safeguards flagged this message for a cybersecurity topic":** some models restrict certain security requests. Security professionals can request access through Anthropic's [cyber use-case form](https://claude.com/form/cyber-use-case).
+- **Secret scanner false positive:** add `# rampart:ignore` to that line.
 
 ## Principles
 
-1. Evidence or it didn't happen: every finding cites a line or a log.
-2. Every finding comes with a fix.
-3. Secrets are never printed in full.
-4. Rank by real risk, not raw scores.
-5. Defensive only: fixes and detections, never weaponized exploits.
+Evidence for every finding · a fix for every finding · secrets never printed in full · rank by real risk · defensive only, no weaponized exploits.
 
 ## License
 
-MIT
+[MIT](LICENSE)
