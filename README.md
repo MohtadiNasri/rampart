@@ -122,6 +122,10 @@ Then, in Claude: `Run the smoke test from TESTING.md` (3 skills, low cost). Resu
 
 Evidence for every finding · a fix for every finding · secrets never printed in full · rank by real risk · defensive only, no weaponized exploits.
 
+## Privacy
+
+Rampart sends nothing anywhere; reports stay on your machine. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 [MIT](LICENSE)
