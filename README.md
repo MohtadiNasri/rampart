@@ -75,13 +75,14 @@ Add `# rampart:ignore` to a line to silence a known false positive.
 
 ## Testing
 
-Every skill has a demo input in [`examples/`](examples/). To test them all, ask Claude in this repo:
+Start free, then go up only if needed:
 
-```
-In this session, without subagents, run the 15 tests in TESTING.md one after another. For each, use the skill, then give one line: pass or fail and why. End with a pass/fail table.
+```bash
+python3 scripts/selfcheck.py          # 0 tokens: structure, 15 skills, demo files, scanner
 ```
 
-Details, automated evals and screenshot tips: [TESTING.md](TESTING.md).
+Then ask Claude in this repo: `Run the smoke test from TESTING.md` (3 skills, low cost).
+The full 15-skill run uses a lot of tokens; see [TESTING.md](TESTING.md) before running it.
 
 ## Principles
 

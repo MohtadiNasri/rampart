@@ -1,16 +1,16 @@
 # Testing Rampart
 
-## Quick test (recommended)
+> ⚠️ **Token cost: start small.** The full 15-test run is long and uses a lot of tokens. Use the free check or the smoke test unless you really need everything.
 
-Open this repo in VS Code, start Claude Code, and send:
+| Level | What it checks | Cost | How |
+|---|---|---|---|
+| **0. Free check** | Plugin structure, all 15 skills, demo files, secret scanner | **0 tokens** | `python3 scripts/selfcheck.py` (Windows: `py scripts/selfcheck.py`) |
+| **1. Smoke test** | 3 skills end to end in Claude | Low | Ask Claude: `Run the smoke test from TESTING.md` |
+| **2. Full test** | All 15 skills in Claude | **High** | Ask Claude: `Run all 15 tests from TESTING.md in this session, without subagents, one line each` |
 
-```
-In this session, without subagents, run the 15 tests in TESTING.md one after another. For each, use the skill, then give one line: pass or fail and why. End with a pass/fail table.
-```
+Claude is told (in `CLAUDE.md`) to warn you before a full run and never to use subagents for tests: each subagent reloads the whole context (about 60k tokens each).
 
-Asking for one session without subagents keeps it cheap: separate agents each reload the whole context (~60k tokens each). To test just a few skills: `Run tests 2, 5 and 9 from TESTING.md`.
-
-Claude runs each skill on its demo file and checks the result against the table below. The files in `examples/` are write-protected for Claude in this repo, so they stay intact.
+**Smoke test** = tests 2, 5 and 13 below (CI audit, dependency triage, incident response).
 
 ## 1. Automated evals (optional, advanced)
 
