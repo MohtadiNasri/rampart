@@ -15,9 +15,7 @@ A pipeline holds the keys to production. Treat it as the most privileged code in
 
 1. **Map the pipeline.** List stages, jobs, included templates, runners/tags, and which jobs can reach production or a registry.
 2. **Run the checklist below** job by job. Follow `include:` / `uses:` references when they are in the repo; when they are remote, say they were not inspected.
-3. **Run the secret scanner** on the pipeline and the build files it uses:
-   `python3 ${CLAUDE_PLUGIN_ROOT}/skills/secret-sweep/scripts/sweep.py <path>`
-   (on Windows, use `python` or `py` instead of `python3`; Python 3.8+, no dependencies)
+3. **Check for secrets** in the pipeline and the build files it uses, with the `secret-sweep` method (a scanner if installed, otherwise its pattern list).
 4. **Rank and report** using the output format.
 
 ## Checklist

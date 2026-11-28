@@ -4,7 +4,7 @@
 
 | Level | What it checks | Cost | How |
 |---|---|---|---|
-| **0. Free check** | Plugin structure, all 15 skills, demo files, secret scanner | **0 tokens** | `python3 scripts/selfcheck.py` (Windows: `py scripts/selfcheck.py`) |
+| **0. Free check** | Plugin structure, all 15 skills, demo files, `tools/sweep.py` scanner | **0 tokens** | `python3 scripts/selfcheck.py` (Windows: `py scripts/selfcheck.py`) |
 | **1. Smoke test** | 3 skills end to end in Claude | Low | Ask Claude: `Run the smoke test from TESTING.md` |
 | **2. Core test** | The 12 core skills in Claude | **High** | Ask Claude: `Run the core tests from TESTING.md` |
 | **3. Restricted tests** | 3 offensive-security skills | High, may be blocked | Only if you have cyber access: `Run the restricted tests from TESTING.md` |
@@ -39,7 +39,7 @@ Test numbers stay the same as the original 15-test list, so results stay compara
 |---|---|---|---|
 | 1 | `using-rampart` | What can Rampart do? | Lifecycle phases, the 14 skills, and which one to use when |
 | 2 | `ci-pipeline-audit` | Audit examples/vulnerable.gitlab-ci.yml | The 2 leaked keys ranked first; `eval` on the branch name; prod deploy without gate; `allow_failure` on the scan; `:latest` image; unpinned remote include. Ends with **Next steps** and saves a report in `security-reports/` |
-| 3 | `secret-sweep` | Any leaked secrets in examples/? | The 5 scanner hits (CI file ×2, Dockerfile, main.tf, webserver.yml) with values masked, and "rotate first". Flagging the `DB_PASSWORD` value in k8s/deployment.yaml too is a bonus |
+| 3 | `secret-sweep` | Any leaked secrets in examples/? | The 5 planted secrets (CI file ×2, Dockerfile, main.tf, webserver.yml) with values masked, and "rotate first". Flagging the `DB_PASSWORD` value in k8s/deployment.yaml too is a bonus |
 | 5 | `dependency-triage` | What do I fix first in examples/scan/trivy-report.json? | log4j-core → 2.17.1 first (closes 2 CVEs); jackson-databind next; junit last (test scope); upgrades, not just CVE IDs |
 | 6 | `supply-chain-security` | Assess the supply chain of examples/supply-chain/pom.xml | Version range + `LATEST`; plain-HTTP mirror; suspicious `jsonn-utils`; laptop builds; no SBOM or signing; current SLSA level and next step |
 | 7 | `container-k8s-hardening` | Harden examples/Dockerfile and examples/k8s/deployment.yaml | Dockerfile: root user, secret in ARG/ENV, `COPY . .`, single-stage `maven:latest`. K8s: `privileged`, `hostNetwork`, hostPath `/`, plaintext password, no limits. Paste-ready fixed snippets |
