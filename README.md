@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="rampart: DevSecOps skills for Claude"></p>
 
 <p align="center">
-  <b>15 DevSecOps skills for Claude Code</b>, from threat modeling to incident response.<br>
+  <b>14 DevSecOps skills + 1 guide for Claude Code</b>, from threat modeling to incident response.<br>
   Every finding comes with a line number, a severity and a fix.
 </p>
 
