@@ -1,0 +1,32 @@
+# Deliberately insecure pipeline for testing Rampart. Do not use. All keys are fake.
+image: maven:latest
+
+variables:
+  NVD_API_KEY: "9f3c2a7be41d4e0c8a56b1f2d7e9c3a4"
+  AWS_ACCESS_KEY_ID: "AKIAQ7XKLM3PZ2RT5VWN"
+
+include:
+  - remote: "https://example.com/ci-templates/main/java.yml"
+
+stages: [build, scan, deploy]
+
+build:
+  stage: build
+  services: [docker:dind]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+  script:
+    - set -x
+    - mvn -B package
+
+dependency_scan:
+  stage: scan
+  allow_failure: true
+  script:
+    - mvn org.owasp:dependency-check-maven:check
+
+deploy_prod:
+  stage: deploy
+  script:
+    - echo "Deploying $CI_COMMIT_REF_NAME"
+    - eval "./deploy.sh $CI_COMMIT_REF_NAME"

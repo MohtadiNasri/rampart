@@ -1,0 +1,13 @@
+{
+  "name": "rampart",
+  "description": "DevSecOps skills for Claude across the full lifecycle: threat modeling, secure code review, secrets, dependencies, supply chain, CI/CD, DAST, container, IaC, cloud IAM, detection, incident response and compliance",
+  "version": "0.1.0",
+  "author": {
+    "name": "Mohtadi Nasri",
+    "email": "MohtadiNasri@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/MohtadiNasri/rampart",
+  "repository": "https://github.com/MohtadiNasri/rampart",
+  "license": "MIT",
+  "keywords": ["security", "devsecops", "threat-modeling", "ci-cd", "cve", "sbom", "secrets", "kubernetes", "terraform", "iam", "incident-response", "iso27001", "nis2"]
+}

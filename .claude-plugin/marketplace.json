@@ -1,0 +1,17 @@
+{
+  "name": "rampart-market",
+  "description": "Marketplace for the Rampart DevSecOps skill pack",
+  "owner": {
+    "name": "Mohtadi Nasri",
+    "email": "MohtadiNasri@users.noreply.github.com"
+  },
+  "plugins": [
+    {
+      "name": "rampart",
+      "description": "Full-lifecycle DevSecOps skills: 15 skills from threat modeling to incident response and compliance",
+      "version": "0.1.0",
+      "source": "./",
+      "author": { "name": "Mohtadi Nasri" }
+    }
+  ]
+}
